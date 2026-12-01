@@ -9,7 +9,6 @@
       "pais": "España",
       "anada": 2018,
       "crianza": "Reserva",
-      "color": "tinto",
       "abv": 13.5,
       "volumen_cl": 75,
       "existencias": [
@@ -24,7 +23,8 @@
         "moneda": "EUR"
       },
       "confianza_lectura": "alta",
-      "variedad": "Tempranillo"
+      "variedad": "Tempranillo",
+      "categoria": "tinto"
     },
     {
       "tipo": "cava",
@@ -34,7 +34,6 @@
       "pais": "España",
       "anada": null,
       "crianza": "Brut Nature",
-      "color": null,
       "existencias": [
         {
           "ubicacion": "Nevera",
@@ -46,13 +45,14 @@
         "max": 12,
         "moneda": "EUR"
       },
-      "confianza_lectura": "alta"
+      "confianza_lectura": "alta",
+      "categoria": "blanco"
     },
     {
       "tipo": "sidra",
       "nombre": "Sidra de ejemplo",
       "productor": "Llagar Ficticio",
-      "denominacion": "DOP Sidra de Asturias",
+      "denominacion": null,
       "pais": "España",
       "categoria": "natural",
       "variedad": "Raxao",
