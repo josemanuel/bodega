@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "productos": [
+    {
+      "tipo": "vino",
+      "nombre": "Vino de ejemplo",
+      "productor": "Bodega Ficticia",
+      "denominacion": "DO Ejemplo",
+      "pais": "España",
+      "anada": 2018,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 13.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 2
+        }
+      ],
+      "precio": {
+        "min": 12,
+        "max": 18,
+        "moneda": "EUR"
+      },
+      "confianza_lectura": "alta"
+    },
+    {
+      "tipo": "cava",
+      "nombre": "Cava de ejemplo",
+      "productor": "Cavas Ficticias",
+      "denominacion": "DO Cava",
+      "pais": "España",
+      "anada": null,
+      "crianza": "Brut Nature",
+      "color": null,
+      "existencias": [
+        {
+          "ubicacion": "Nevera",
+          "unidades": 1
+        }
+      ],
+      "precio": {
+        "min": 8,
+        "max": 12,
+        "moneda": "EUR"
+      },
+      "confianza_lectura": "alta"
+    }
+  ]
+}

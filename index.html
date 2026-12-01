@@ -1,0 +1,201 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mi Sommelier</title>
+<style>
+:root{--bg:#faf7f2;--fg:#2a2224;--mut:#7a6d70;--card:#fff;--bd:#e6ddd3;--ac:#7b1e3a;--ac2:#f3e3e8;--warn:#b26a00;--wbg:#fbefd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1517;--fg:#f0e8e4;--mut:#a89a9d;--card:#262023;--bd:#3a3034;--ac:#e07a96;--ac2:#3a2530;--warn:#f0b450;--wbg:#3a2f18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1517;--fg:#f0e8e4;--mut:#a89a9d;--card:#262023;--bd:#3a3034;--ac:#e07a96;--ac2:#3a2530;--warn:#f0b450;--wbg:#3a2f18;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--bd);z-index:5;padding:8px 12px 0}
+h1{font-size:18px;margin:0 0 6px}h2{font-size:17px;margin:12px 0 8px}h3{font-size:15px;margin:0}
+nav{display:flex;gap:4px;overflow-x:auto}nav button{border:0;background:none;color:var(--mut);padding:8px 12px;font:inherit;border-bottom:3px solid transparent;white-space:nowrap;cursor:pointer}
+nav button.on{color:var(--ac);border-color:var(--ac);font-weight:600}
+main{padding:12px;max-width:1200px;margin:0 auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.bar input[type=search],.bar #pl{flex:1 1 220px}
+input,select,textarea,button{font:inherit;color:var(--fg)}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px;width:100%}
+.bar select,.bar input{width:auto}.bar input[type=search],.bar #pl{width:auto}
+button{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;cursor:pointer}
+button.pri{background:var(--ac);color:#fff;border-color:var(--ac)}button:disabled{opacity:.4}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.top{display:flex;justify-content:space-between;gap:8px}.yr{color:var(--ac)}.tier{color:var(--mut);white-space:nowrap}
+.mut{color:var(--mut)}.small{font-size:13px}
+.chips{display:flex;gap:4px;flex-wrap:wrap}.chip{background:var(--ac2);color:var(--ac);border-radius:99px;padding:1px 9px;font-size:12px}.chip.warn{background:var(--wbg);color:var(--warn)}
+.row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--bd);padding:4px 0}
+.qty{display:flex;align-items:center;gap:10px}.qty button{width:36px;height:36px;padding:0;font-size:18px}.qty b{min-width:20px;text-align:center}
+.lnk{align-self:flex-start;border:0;background:none;color:var(--ac);padding:4px 0}
+.fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;border:0;border-radius:99px;padding:12px 18px;box-shadow:0 2px 8px #0004;z-index:6}
+.warnbox{background:var(--wbg);color:var(--warn);border-radius:8px;padding:8px 10px;margin-bottom:8px}
+.score{height:6px;border-radius:3px;background:var(--bd);overflow:hidden}.score i{display:block;height:100%;background:var(--ac)}
+ul{margin:4px 0;padding-left:18px}pre,textarea{font:12px/1.4 ui-monospace,monospace}textarea{min-height:110px}
+dialog{background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:12px;width:min(560px,94vw);max-height:90vh;padding:14px}
+dialog::backdrop{background:#0008}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.fg label{font-size:12px;color:var(--mut)}.fg .w{grid-column:1/-1}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:8px 14px;border-radius:8px;z-index:20;display:none}
+section{margin-bottom:20px}details{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:8px}.hd>div{display:flex;align-items:center;gap:8px}
+.sw{width:46px;height:26px;border-radius:99px;padding:0;position:relative;background:var(--bd)}.sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ac);transition:left .2s}.sw[aria-checked="true"]::after{left:22px}
+.ib{width:34px;height:34px;padding:0;border-radius:50%}a{color:var(--ac)}
+</style></head><body>
+<header><div class="hd"><h1>🍷 Mi Sommelier</h1><div><span id="ti" aria-hidden="true">☀️</span><button id="sw" class="sw" role="switch" aria-checked="false" aria-label="Modo oscuro" data-act="theme"></button><button class="ib" data-act="about" aria-label="Acerca de">ⓘ</button></div></div><nav id="tabs"></nav></header><main id="v"></main><dialog id="dlg"></dialog><div id="toast"></div>
+<script>
+const SEED=[];
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db=null,P=[],S={tab:'inv',q:'',tipo:'',ub:'',rev:false,sort:'nombre',plato:''};
+const rq=r=>new Promise((ok,ko)=>{r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+const st=(n,m='readonly')=>db.transaction(n,m).objectStore(n);
+const put=(n,v)=>db?rq(st(n,'readwrite').put(v)):Promise.resolve();
+const all=n=>rq(st(n).getAll());
+const meta=async k=>db?(await rq(st('meta').get(k)))?.v:undefined;
+const setMeta=(k,v)=>put('meta',{k,v});
+function openDb(){return new Promise((ok,ko)=>{const r=indexedDB.open('bodega',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('productos',{keyPath:'id'});d.createObjectStore('movimientos',{keyPath:'id',autoIncrement:true});d.createObjectStore('meta',{keyPath:'k'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})}
+const uni=p=>p.existencias.reduce((a,e)=>a+(+e.unidades||0),0);
+const slug=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const key=p=>[p.tipo,p.nombre,p.anada||'',p.crianza||''].map(slug).join('|');
+const tier=(a,b)=>{const m=(a+b)/2;return m<15?'€':m<40?'€€':m<150?'€€€':'€€€€'};
+const edad=p=>p.anada?new Date().getFullYear()-p.anada:0;
+const fragil=p=>p.tipo==='vino'&&p.color==='tinto'&&edad(p)>=30;
+function tempDef(p){const c=(p.crianza||'').toLowerCase();
+ if(p.tipo==='cava')return'6–8 °C';if(p.tipo==='cerveza')return'4–7 °C';if(p.tipo==='destilado')return'15–18 °C';
+ if(p.color==='blanco')return edad(p)>=8?'10–12 °C':'8–10 °C';if(p.color==='rosado')return'8–10 °C';
+ return fragil(p)||c.includes('gran')?'16–17 °C':c?'16–18 °C':'14–16 °C'}
+const LINKS=[];
+function enlaceDe(p){const u=p.enlace_oficial;if(u&&/^https?:\/\//i.test(u))return{u,ok:1};const f=LINKS.find(([r])=>r.test((p.productor||'')+' '+p.nombre));return f?{u:f[1],ok:1}:{u:'https://www.google.com/search?q='+encodeURIComponent([p.productor,p.nombre,'sitio oficial'].filter(Boolean).join(' ')),ok:0}}
+const infoLine=p=>{const e=enlaceDe(p);return `🌡 Servir a ${esc(p.temp_servicio||tempDef(p))} · <a href="${esc(e.u)}" target="_blank" rel="noopener noreferrer">${e.ok?'Sitio oficial':'Buscar sitio oficial'} ↗</a>`};
+const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+function paintTheme(){const d=isDark();$('#sw').setAttribute('aria-checked',d);$('#ti').textContent=d?'🌙':'☀️'}
+function setTheme(x){document.documentElement.dataset.theme=x;try{localStorage.setItem('bodega-theme',x)}catch(e){}paintTheme()}
+function about(){$('#dlg').innerHTML=`<h2>🍷 Mi Sommelier</h2><p class="small">Gestor de existencias y maridajes para una bodega doméstica: vinos, cavas, cervezas y destilados.</p><ul class="small"><li>Datos 100 % locales en el navegador (IndexedDB); nada se envía a servidores.</li><li>Catálogo abierto: alta manual o importación de JSON, incluidos los generados por Claude a partir de etiquetas escaneadas.</li><li>Maridaje por reglas (plato, perfil de sabor y mejor producto en stock), con sugerencias genéricas cuando nada encaja.</li><li>Copias de seguridad en JSON.</li></ul><p class="small"><b>Autor:</b> José Manuel Fernández Carreira<br><b>Desarrollo:</b> con la asistencia de Claude (Anthropic)<br><b>Versión:</b> 1.1 · diciembre de 2026</p><p class="mut small">Precios, temperaturas y enlaces son orientativos: verifícalos antes de decidir una compra o el servicio.</p><div class="bar"><button data-act="close">Cerrar</button></div>`;$('#dlg').showModal()}
+function perfilDef(p){const c=(p.crianza||'').toLowerCase();
+ if(p.tipo==='cerveza')return{cuerpo:2,tanino:0,acidez:3,madera:0,dulzor:1};
+ if(p.tipo==='destilado')return{cuerpo:5,tanino:1,acidez:1,madera:3,dulzor:1};
+ if(p.color==='blanco'||p.tipo==='cava')return{cuerpo:p.tipo==='cava'?2:3,tanino:0,acidez:4,madera:1,dulzor:0};
+ const b=/ribera del duero/i.test((p.nombre||'')+(p.denominacion||''))?1:0;
+ return{cuerpo:Math.min(5,(c?4:3)+b),tanino:3,acidez:3,madera:c?4:2,dulzor:0}}
+function norm(p){p={...p};p.tipo=p.tipo||'vino';p.nombre=p.nombre||'(sin nombre)';p.anada=p.anada?+p.anada:null;
+ if(!Array.isArray(p.existencias))p.existencias=[{ubicacion:p.ubicacion||'Botellero',unidades:+p.unidades||1}];
+ p.existencias=p.existencias.map(e=>({ubicacion:e.ubicacion||'Botellero',unidades:Math.max(0,+e.unidades||0)}));
+ p.unidades_total=uni(p);p.precio=p.precio||{};
+ if(p.precio.min!=null&&p.precio.max!=null)p.precio.nivel=tier(p.precio.min,p.precio.max);
+ p.perfil=p.perfil||perfilDef(p);p.atributos=p.atributos||{};p.confianza_lectura=p.confianza_lectura||'alta';
+ p.id=p.id||'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);return p}
+async function save(p){p.unidades_total=uni(p);const i=P.findIndex(x=>x.id===p.id);i<0?P.push(p):P[i]=p;await put('productos',p)}
+const ubicaciones=()=>[...new Set(['Botellero',...P.flatMap(p=>p.existencias.map(e=>e.ubicacion))])].sort();
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',3500)}
+const TABS=[['inv','Inventario'],['mar','Maridaje'],['add','Añadir / Importar'],['cfg','Ajustes']];
+function render(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-act="tab" data-t="${k}" class="${S.tab===k?'on':''}">${l}</button>`).join('');({inv:vInv,mar:vMar,add:vAdd,cfg:vCfg})[S.tab]()}
+/* ---------- Inventario ---------- */
+function vInv(){const op=(a,v)=>a.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+ $('#v').innerHTML=`<div class="bar"><input id="q" type="search" placeholder="Buscar nombre, productor, DO…" value="${esc(S.q)}"><select id="ft"><option value="">Todos los tipos</option>${op(['vino','cava','cerveza','destilado'],S.tipo)}</select><select id="fu"><option value="">Todas las ubicaciones</option>${op(ubicaciones(),S.ub)}</select><select id="so">${[['nombre','Nombre'],['anada','Añada'],['precio','Precio'],['unidades','Unidades']].map(([k,l])=>`<option value="${k}" ${S.sort===k?'selected':''}>Orden: ${l}</option>`).join('')}</select><label><input id="fr" type="checkbox" style="width:auto" ${S.rev?'checked':''}> Por revisar</label></div><div id="sum"></div><div id="list" class="grid"></div><button class="fab" data-act="new">+ Añadir</button>`;renderList()}
+async function renderList(){let L=P.filter(p=>{const t=slug([p.nombre,p.productor,p.denominacion,p.region,p.crianza,p.anada].join(' '));return(!S.q||t.includes(slug(S.q)))&&(!S.tipo||p.tipo===S.tipo)&&(!S.ub||p.existencias.some(e=>e.ubicacion===S.ub))&&(!S.rev||p.confianza_lectura!=='alta')});
+ const m=((p)=>(p.precio?.min!=null?(p.precio.min+p.precio.max)/2:0));
+ L.sort((a,b)=>S.sort==='anada'?(a.anada||0)-(b.anada||0):S.sort==='precio'?m(b)-m(a):S.sort==='unidades'?uni(b)-uni(a):a.nombre.localeCompare(b.nombre)||(a.anada||0)-(b.anada||0));
+ const bot=L.reduce((a,p)=>a+uni(p),0),lo=L.reduce((a,p)=>a+uni(p)*(p.precio?.min||0),0),hi=L.reduce((a,p)=>a+uni(p)*(p.precio?.max||0),0);
+ const ex=await meta('exp'),dias=ex?Math.floor((Date.now()-ex)/864e5):null;
+ $('#sum').innerHTML=(!db?'<div class="warnbox">Almacenamiento local no disponible: los cambios no se guardarán al cerrar.</div>':P.length&&(dias===null||dias>30)?`<div class="warnbox">${dias===null?'Aún no has exportado ninguna copia de seguridad.':'Última copia de seguridad hace '+dias+' días.'} Ve a Añadir / Importar → Exportar.</div>`:'')+`<p class="mut small">${L.length} fichas · ${bot} unidades · valor estimado ${lo}–${hi} €</p>`;
+ $('#list').innerHTML=L.map(p=>`<article class="card"><div class="top"><h3>${esc(p.nombre)} <span class="yr">${p.anada||''}</span></h3><span class="tier">${p.precio?.nivel||''}</span></div><div class="mut small">${esc([p.productor,p.denominacion].filter(Boolean).join(' · '))}</div><div class="chips"><span class="chip">${esc(p.tipo)}</span>${p.crianza?`<span class="chip">${esc(p.crianza)}</span>`:''}${p.tipo==='vino'&&p.color?`<span class="chip">${esc(p.color)}</span>`:''}${fragil(p)?'<span class="chip warn">frágil</span>':''}${p.confianza_lectura!=='alta'?'<span class="chip warn">revisar</span>':''}</div>${p.existencias.map(e=>`<div class="row"><span>${esc(e.ubicacion)}</span><span class="qty"><button data-act="adj" data-id="${p.id}" data-u="${esc(e.ubicacion)}" data-d="-1" aria-label="Descorchar" ${e.unidades<1?'disabled':''}>−</button><b>${e.unidades}</b><button data-act="adj" data-id="${p.id}" data-u="${esc(e.ubicacion)}" data-d="1" aria-label="Añadir">+</button></span></div>`).join('')}<div class="small">${infoLine(p)}</div><div class="mut small">${p.precio?.min!=null?`${p.precio.min}–${p.precio.max} € / botella (estimado)`:''} ${esc(p.notas||'')}</div><button class="lnk" data-act="edit" data-id="${p.id}">Editar</button></article>`).join('')||(P.length?'<p class="mut">Sin resultados.</p>':'<div class="card" style="grid-column:1/-1"><h3>Tu bodega está vacía</h3><p class="mut small">Importa tu fichero JSON (el que exportaste desde Mi Sommelier) o crea la primera ficha. Los datos se guardan solo en este dispositivo.</p><div class="bar"><button class="pri" data-act="tab" data-t="add">Importar JSON</button><button data-act="new">+ Nueva ficha</button><button data-act="demo">Cargar datos de ejemplo</button></div></div>')}
+async function adj(id,ub,d){const p=P.find(x=>x.id===id),e=p?.existencias.find(x=>x.ubicacion===ub);if(!e||e.unidades+d<0)return;e.unidades+=d;await save(p);await put('movimientos',{ts:Date.now(),nombre:p.nombre+(p.anada?' '+p.anada:''),ubicacion:ub,delta:d});renderList()}
+/* ---------- Ficha ---------- */
+function form(id){const p=id?P.find(x=>x.id===id):norm({tipo:'vino',color:'tinto',id:'tmp',existencias:[{ubicacion:'Botellero',unidades:1}]});
+ const i=(k,l,v,t='text',c='')=>`<label class="${c}">${l}<input name="${k}" type="${t}" value="${esc(v??'')}"></label>`;
+ const s=(k,l,o,v)=>`<label>${l}<select name="${k}">${o.map(x=>`<option ${x===(v||'')?'selected':''}>${x}</option>`).join('')}</select></label>`;
+ const pf=p.perfil;
+ $('#dlg').innerHTML=`<form id="fm" onsubmit="return false"><h2>${id?'Editar':'Nueva'} ficha</h2><div class="fg">${s('tipo','Tipo',['vino','cava','cerveza','destilado'],p.tipo)}${s('color','Color / estilo',['','tinto','blanco','rosado'],p.color)}${i('nombre','Nombre',p.nombre,'text','w')}${i('productor','Productor / bodega',p.productor,'text','w')}${i('denominacion','Denominación',p.denominacion)}${i('pais','País',p.pais)}${i('region','Región',p.region)}${i('anada','Añada',p.anada,'number')}${i('crianza','Crianza (Reserva…)',p.crianza)}${i('abv','% vol',p.abv,'number')}${i('volumen_cl','Volumen (cl)',p.volumen_cl,'number')}${i('temp','Temperatura de servicio',p.temp_servicio||tempDef(p))}${i('enlace','Enlace oficial (URL)',p.enlace_oficial,'url','w')}<label class="w">Existencias (una por línea: Ubicación: unidades)<textarea name="ex" style="min-height:60px">${esc(p.existencias.map(e=>e.ubicacion+': '+e.unidades).join('\n'))}</textarea></label>${i('pmin','Precio mín. (€)',p.precio?.min,'number')}${i('pmax','Precio máx. (€)',p.precio?.max,'number')}${i('cuerpo','Cuerpo 0–5',pf.cuerpo,'number')}${i('tanino','Tanino 0–5',pf.tanino,'number')}${i('acidez','Acidez 0–5',pf.acidez,'number')}${i('madera','Madera 0–5',pf.madera,'number')}${s('lec','Fiabilidad de la lectura',['alta','media','baja'],p.confianza_lectura)}<label class="w">Notas<textarea name="notas" style="min-height:50px">${esc(p.notas||'')}</textarea></label></div><div class="bar" style="margin-top:10px"><button class="pri" data-act="saveform" data-id="${id||''}">Guardar</button><button data-act="close">Cancelar</button>${id?`<button data-act="del" data-id="${id}" style="margin-left:auto;color:var(--warn)">Eliminar</button>`:''}</div></form>`;$('#dlg').showModal()}
+async function saveForm(id){const f=new FormData($('#fm')),g=k=>(f.get(k)??'').toString().trim(),num=k=>g(k)===''?null:+g(k),old=id?P.find(x=>x.id===id):null;
+ if(!g('nombre'))return toast('Falta el nombre');
+ const ex=g('ex').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const k=l.lastIndexOf(':');return k<0?{ubicacion:l,unidades:1}:{ubicacion:l.slice(0,k).trim()||'Botellero',unidades:Math.max(0,parseInt(l.slice(k+1))||0)}});
+ const p=norm({...(old||{}),id:old?.id,tipo:g('tipo'),nombre:g('nombre'),productor:g('productor'),denominacion:g('denominacion'),pais:g('pais'),region:g('region'),anada:num('anada'),crianza:g('crianza')||null,color:g('color')||null,abv:num('abv'),volumen_cl:num('volumen_cl'),existencias:ex.length?ex:[{ubicacion:'Botellero',unidades:0}],notas:g('notas'),temp_servicio:g('temp')||null,enlace_oficial:g('enlace')||null,confianza_lectura:g('lec'),precio:{...(old?.precio||{}),min:num('pmin'),max:num('pmax'),moneda:'EUR'},perfil:{...(old?.perfil||{}),cuerpo:num('cuerpo')??3,tanino:num('tanino')??0,acidez:num('acidez')??3,madera:num('madera')??0}});
+ await save(p);$('#dlg').close();render();toast('Ficha guardada')}
+/* ---------- Maridaje ---------- */
+const KB=[
+[/cordero|lechazo|cochinillo|chuleton|chuleta|entrecot|solomillo|buey|ternera|rabo|jabali|venado|ciervo|caza|perdiz|liebre|pato|magret|asado|brasa|parrilla|barbacoa/,{i:4,g:3,c:{tinto:1}}],
+[/fabada|cocido|callos|cachopo|estofado|guiso|carrillera|cabrito/,{i:4,g:4,c:{tinto:1}}],
+[/pollo|pavo|conejo|cerdo|lomo|costilla|jamon|embutido|chorizo|morcilla/,{i:3,g:2,c:{tinto:.7,blanco:.3}}],
+[/salmon|atun|bonito|rodaballo|bacalao/,{i:3,g:2,a:3,c:{blanco:.7,tinto:.3}}],
+[/pescado|merluza|lubina|dorada|besugo|sardina|trucha|rape/,{i:2,g:1,a:4,c:{blanco:1}}],
+[/marisco|gamba|langostino|centollo|necora|percebe|mejillon|almeja|pulpo|ostra|vieira|calamar|zamburina/,{i:2,a:4,c:{blanco:.7,cava:.7}}],
+[/frito|fritura|croqueta|rebozado|tempura|empanada|tapas|aperitivo/,{i:2,g:3,a:4,c:{cava:1,cerveza:.7,blanco:.5}}],
+[/cabrales|azul|roquefort|gorgonzola/,{i:5,g:3,d:1,c:{tinto:.8,destilado:.4}}],
+[/queso|manchego|curado/,{i:4,g:3,c:{tinto:1}}],
+[/ensalada|verdura|esparrago|alcachofa|hortaliza|menestra/,{i:1,a:3,c:{blanco:1,cava:.4}}],
+[/arroz|paella|risotto/,{i:3,a:3,c:{blanco:.5,tinto:.5}}],
+[/pasta|pizza|lasana|tomate|boloñesa|bolonesa|macarrones/,{i:3,a:4,c:{tinto:1}}],
+[/picante|curry|thai|guindilla|chile|kebab|sichuan/,{i:3,p:4,c:{cerveza:1,blanco:.6}}],
+[/chocolate|brownie/,{i:4,d:3,c:{tinto:.5,destilado:1}}],
+[/postre|tarta|flan|natillas|helado|arroz con leche|dulce/,{i:3,d:4,c:{destilado:1,cava:.6}}],
+[/tortilla|huevo|revuelto/,{i:2,g:2,c:{blanco:.6,tinto:.4}}],
+[/seta|hongo|trufa|boletus/,{i:3,g:2,c:{tinto:1}}],
+[/sopa|crema|caldo|consome/,{i:2,c:{blanco:.6,tinto:.4}}]];
+function analiza(t){t=t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();const h=KB.filter(([r])=>r.test(t)),mx=k=>h.length?Math.max(...h.map(([,o])=>o[k]||0)):0,c={};
+ h.forEach(([,o])=>{for(const k in o.c)c[k]=(c[k]||0)+o.c[k]});
+ return{ok:h.length>0,I:h.length?h.reduce((a,[,o])=>a+o.i,0)/h.length:3,G:mx('g'),A:mx('a')||3,P:mx('p'),D:mx('d'),c}}
+function puntua(p,a){const e=edad(p),f=fragil(p),pf=p.perfil,cu=pf.cuerpo-(f?.5:0),ta=pf.tanino-(f?1:0),
+ tT=a.P>=3?0:Math.max(0,Math.min(5,a.G+(a.I>=4?1:0)-1)),tM=a.P>=3?0:Math.max(0,a.I-1);
+ let s=100-8*(1.2*Math.abs(cu-a.I)+Math.abs(ta-tT)+Math.abs(pf.acidez-a.A)+.6*Math.abs(pf.madera-tM));const why=[];
+ const k=p.tipo==='vino'?p.color:p.tipo,m=Math.max(0,...Object.values(a.c));
+ if(m>0){const w=(a.c[k]||0)/m;s+=18*w-9;if(w>=.9)why.push('Estilo ('+k+') muy indicado para este plato')}
+ if(Math.abs(cu-a.I)<=1)why.push('Cuerpo acorde con la intensidad del plato');
+ if(Math.abs(pf.acidez-a.A)<=1&&a.A>=4)why.push('Acidez que limpia el paladar');
+ if(f){if(a.I>=4||a.P>=3){s-=12;why.push('Con '+e+' años es frágil: un plato potente podría taparlo')}else{s+=6;why.push('A sus '+e+' años tiene el tanino fino: encaja con un plato delicado; decantar con cuidado')}}
+ return{p,s:Math.max(0,Math.min(100,Math.round(s))),why}}
+function vMar(){$('#v').innerHTML=`<h2>¿Qué vas a comer?</h2><div class="bar"><input id="pl" placeholder="p. ej. cordero asado con patatas" value="${esc(S.plato)}"><button class="pri" data-act="mar">Buscar</button></div><p class="mut small">Escribe el plato o sus ingredientes principales. Solo se proponen productos con unidades en stock.</p><div id="res"></div>`;if(S.plato)resultados()}
+function resultados(){const t=S.plato.trim();if(!t)return;const a=analiza(t),R=P.filter(p=>uni(p)>0).map(p=>puntua(p,a)).sort((x,y)=>y.s-x.s).slice(0,3);
+ $('#res').innerHTML=(a.ok?`<p class="chips"><span class="chip">intensidad ${a.I.toFixed(1)}/5</span><span class="chip">grasa ${a.G}</span><span class="chip">acidez ${a.A}</span>${a.P?'<span class="chip">picante</span>':''}${a.D?'<span class="chip">dulce</span>':''}</p>`:'<div class="warnbox">No reconozco el plato; uso un perfil medio. Prueba con ingredientes (cordero, merluza, queso…).</div>')+
+ (R.length?R.map((r,i)=>`<article class="card" style="margin-bottom:10px"><div class="mut small">${i?'Alternativa '+i:(r.s<65?'Lo más próximo en tu stock':'Mejor opción en tu stock')}</div><div class="top"><h3>${esc(r.p.nombre)} <span class="yr">${r.p.anada||''}</span></h3><b>${r.s}</b></div><div class="score"><i style="width:${r.s}%"></i></div><div class="mut small">${esc([r.p.crianza,r.p.denominacion].filter(Boolean).join(' · '))} · ${r.p.existencias.filter(e=>e.unidades).map(e=>esc(e.ubicacion)+' ×'+e.unidades).join(', ')}</div><div class="small">${infoLine(r.p)}</div><ul>${r.why.map(w=>`<li>${w}</li>`).join('')||'<li>Perfil razonablemente cercano al del plato</li>'}</ul></article>`).join(''):'<p class="mut">No hay productos en stock.</p>')+generica(a,R)+`<button data-act="askclaude">Copiar pregunta para Claude</button>`}
+function generica(a,R){if(R[0]&&R[0].s>=65)return'';
+ const o=Object.entries(a.c).sort((x,y)=>y[1]-x[1]).map(x=>x[0]),L=o.length?o.slice(0,2):[a.I>=3.5?'tinto':'blanco'];
+ const G={tinto:a.I>=4?['Tinto con cuerpo y buena crianza (Ribera del Duero, Toro, Rioja Reserva o Gran Reserva)','16–18 °C']:['Tinto joven o de crianza media (Mencía del Bierzo, Rioja Crianza, Pinot Noir)','14–16 °C'],
+ blanco:a.A>=4||a.I<=2?['Blanco fresco y ácido (Albariño, Verdejo, Godello, Riesling)','8–10 °C']:['Blanco con cuerpo o crianza en barrica (Chardonnay, Godello sobre lías, Rioja blanco)','10–12 °C'],
+ cava:['Cava Brut Nature o Reserva, o un champán','6–8 °C'],
+ cerveza:a.P?['Lager o pilsner muy fría, o IPA suave; también un blanco semiseco (Riesling, Gewürztraminer)','4–7 °C']:['Lager, pilsner o cerveza de trigo bien fría','4–7 °C'],
+ destilado:a.D>=3?['Vino dulce o fortificado (Pedro Ximénez, Oporto, Moscatel) o un orujo o brandy como digestivo','10–12 °C (dulces) · 15–18 °C (destilados)']:['Un destilado envejecido (brandy, whisky) como digestivo','15–18 °C']};
+ return `<article class="card" style="margin:10px 0;border-style:dashed"><div class="mut small">${R.length?'Nada de tu stock encaja del todo: ':'Sin stock: '}sugerencia para comprar</div>${L.map(k=>`<div><b>${esc(G[k][0])}</b><div class="small mut">🌡 Servir a ${esc(G[k][1])}</div></div>`).join('')}</article>`}
+function pregunta(){return 'Tengo estos productos en stock:\n'+P.filter(p=>uni(p)>0).map(p=>`- ${p.nombre} ${p.anada||''} (${[p.crianza,p.denominacion,p.tipo].filter(Boolean).join(', ')}) ×${uni(p)}`).join('\n')+`\n\n¿Cuál es el más apropiado para: ${S.plato}? Ten en cuenta la edad de las botellas y dame una alternativa.`}
+async function copiar(t){try{await navigator.clipboard.writeText(t);toast('Copiado')}catch(e){$('#dlg').innerHTML=`<h2>Copiar</h2><textarea id="ta" style="min-height:220px">${esc(t)}</textarea><div class="bar" style="margin-top:8px"><button data-act="close">Cerrar</button></div>`;$('#dlg').showModal();$('#ta').select()}}
+/* ---------- Añadir / Importar / Exportar ---------- */
+const EJ={tipo:'vino',nombre:'Nombre del producto',productor:'Bodega o fabricante',denominacion:'DO / DOCa / AOC',pais:'España',region:'Región',anada:2015,crianza:'Reserva',color:'tinto',abv:13.5,volumen_cl:75,existencias:[{ubicacion:'Botellero',unidades:1}],precio:{min:10,max:20,moneda:'EUR'},confianza_lectura:'alta',temp_servicio:'16–18 °C',enlace_oficial:null,notas:''};
+const exportJSON=()=>JSON.stringify({version:1,generado:new Date().toISOString().slice(0,10),productos:P},null,1);
+function vAdd(){$('#v').innerHTML=`<section><h2>Añadir</h2><button class="pri" data-act="new">+ Nueva ficha manual</button> <button data-act="demo">Cargar datos de ejemplo</button></section><section><h2>Importar JSON</h2><p class="mut small">Admite un fichero con {"productos":[…]}, una lista o un único producto (por ejemplo, generado por Claude a partir de una etiqueta). Un producto es el mismo si coinciden tipo, nombre, añada y crianza.</p><input id="fi" type="file" accept=".json,application/json" multiple><textarea id="pj" placeholder="…o pega aquí el JSON" style="margin-top:8px"></textarea><div class="bar" style="margin-top:8px"><select id="md"><option value="sumar">Si ya existe: sumar unidades</option><option value="omitir">Si ya existe: omitir</option><option value="reemplazar">Si ya existe: reemplazar ficha</option></select><button class="pri" data-act="imp">Importar</button></div><div id="ir" class="mut small"></div></section><section><h2>Exportar copia</h2><div class="bar"><button class="pri" data-act="exp">Descargar JSON</button><button data-act="cpy">Copiar JSON</button></div><p class="mut small">Si la descarga no arranca en este entorno, usa Copiar y guarda el texto en un fichero .json.</p></section><details><summary>Formato para el escaneo de etiquetas</summary><p class="small mut">Un producto por objeto; campos desconocidos como null; confianza_lectura: alta, media o baja.</p><pre>${esc(JSON.stringify({version:1,productos:[EJ]},null,1))}</pre></details>`}
+async function doImport(text,mode){let d;try{d=JSON.parse(text)}catch(e){return 'JSON no válido: '+e.message}
+ const arr=Array.isArray(d)?d:d.productos||(d.nombre?[d]:null);if(!arr)return 'No encuentro productos en el JSON';
+ const ix=new Map(P.map(p=>[key(p),p]));let n=0,m=0,s=0;
+ for(const raw of arr){const q=norm({...raw,id:null}),ex=ix.get(key(q));
+  if(!ex){await save(q);ix.set(key(q),q);n++;continue}
+  if(mode==='omitir'){s++;continue}
+  if(mode==='reemplazar'){q.id=ex.id;await save(q);ix.set(key(q),q);m++;continue}
+  for(const e of q.existencias){const f=ex.existencias.find(x=>x.ubicacion===e.ubicacion);f?f.unidades+=e.unidades:ex.existencias.push(e)}
+  await save(ex);m++}
+ return `Importado: ${n} nuevos, ${m} actualizados, ${s} omitidos.`}
+/* ---------- Ajustes ---------- */
+async function vCfg(){const M=db?(await all('movimientos')).sort((a,b)=>b.ts-a.ts).slice(0,15):[],pers=navigator.storage?.persisted?await navigator.storage.persisted():false;
+ $('#v').innerHTML=`<section><h2>Ubicaciones</h2>${ubicaciones().map(u=>`<div class="row"><span>${esc(u)} <span class="mut small">${P.reduce((a,p)=>a+p.existencias.filter(e=>e.ubicacion===u).reduce((x,e)=>x+e.unidades,0),0)} uds</span></span><button data-act="ren" data-u="${esc(u)}">Renombrar</button></div>`).join('')}<p class="mut small">Para crear una ubicación nueva, úsala en las existencias de una ficha.</p></section><section><h2>Almacenamiento</h2><p class="small">Los datos viven solo en este navegador (IndexedDB). Almacenamiento persistente: <b>${pers?'activo':'no concedido'}</b>.</p><button data-act="persist">Solicitar almacenamiento persistente</button></section><section><h2>Últimos movimientos</h2>${M.map(m=>`<div class="row small"><span>${new Date(m.ts).toLocaleString('es-ES')} · ${esc(m.nombre)} (${esc(m.ubicacion)})</span><b>${m.delta>0?'+':''}${m.delta}</b></div>`).join('')||'<p class="mut small">Sin movimientos.</p>'}</section>`}
+function renombrar(u){$('#dlg').innerHTML=`<h2>Renombrar ubicación</h2><input id="nu" value="${esc(u)}"><div class="bar" style="margin-top:8px"><button class="pri" data-act="doren" data-u="${esc(u)}">Guardar</button><button data-act="close">Cancelar</button></div>`;$('#dlg').showModal()}
+/* ---------- Eventos ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
+ if(a==='tab'){S.tab=d.t;render()}
+ else if(a==='theme')setTheme(isDark()?'light':'dark')
+ else if(a==='about')about()
+ else if(a==='demo'){try{const r=await fetch('ejemplo.json');if(!r.ok)throw 0;toast(await doImport(await r.text(),'omitir'));render()}catch(e){toast('No se pudo cargar ejemplo.json (debe estar junto a index.html)')}}
+ else if(a==='adj')adj(d.id,d.u,+d.d)
+ else if(a==='new')form()
+ else if(a==='edit')form(d.id)
+ else if(a==='close')$('#dlg').close()
+ else if(a==='saveform')saveForm(d.id)
+ else if(a==='del'){if(b.dataset.ok){P=P.filter(x=>x.id!==d.id);if(db)await rq(st('productos','readwrite').delete(d.id));$('#dlg').close();render();toast('Ficha eliminada')}else{b.dataset.ok=1;b.textContent='¿Seguro? Pulsa de nuevo'}}
+ else if(a==='mar'){S.plato=$('#pl').value;resultados()}
+ else if(a==='askclaude')copiar(pregunta())
+ else if(a==='cpy'){await setMeta('exp',Date.now());copiar(exportJSON())}
+ else if(a==='exp'){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([exportJSON()],{type:'application/json'}));l.download='bodega-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(l);l.click();l.remove();await setMeta('exp',Date.now());toast('Exportación lanzada')}
+ else if(a==='imp'){const md=$('#md').value,out=[];for(const f of $('#fi').files)out.push(f.name+': '+await doImport(await f.text(),md));if($('#pj').value.trim())out.push(await doImport($('#pj').value,md));$('#ir').innerHTML=out.map(esc).join('<br>')||'Nada que importar.'}
+ else if(a==='ren')renombrar(d.u)
+ else if(a==='doren'){const n=$('#nu').value.trim();if(n){for(const p of P){let ch=false;p.existencias.forEach(x=>{if(x.ubicacion===d.u){x.ubicacion=n;ch=true}});if(ch){const g={};p.existencias.forEach(x=>g[x.ubicacion]=(g[x.ubicacion]||0)+x.unidades);p.existencias=Object.entries(g).map(([ubicacion,unidades])=>({ubicacion,unidades}));await save(p)}}$('#dlg').close();vCfg()}}
+ else if(a==='persist'){try{const ok=await navigator.storage.persist();toast(ok?'Almacenamiento persistente activado':'El navegador no lo ha concedido')}catch(e){toast('No disponible aquí')}vCfg()}});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q'){S.q=e.target.value;renderList()}});
+document.addEventListener('change',e=>{const i=e.target.id;if(i==='ft'){S.tipo=e.target.value;renderList()}else if(i==='fu'){S.ub=e.target.value;renderList()}else if(i==='so'){S.sort=e.target.value;renderList()}else if(i==='fr'){S.rev=e.target.checked;renderList()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pl'){S.plato=e.target.value;resultados()}});
+(async()=>{try{db=await openDb()}catch(e){db=null}
+ if(db){P=await all('productos');if(!P.length&&!(await meta('seeded'))){for(const r of SEED)await save(norm(r));await setMeta('seeded',1)}}else for(const r of SEED)P.push(norm(r));
+ try{const x=localStorage.getItem('bodega-theme');if(x)document.documentElement.dataset.theme=x}catch(e){}paintTheme();render()})();
+</script></body></html>
