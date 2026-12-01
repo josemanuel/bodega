@@ -23,7 +23,8 @@
         "max": 18,
         "moneda": "EUR"
       },
-      "confianza_lectura": "alta"
+      "confianza_lectura": "alta",
+      "variedad": "Tempranillo"
     },
     {
       "tipo": "cava",
@@ -43,6 +44,29 @@
       "precio": {
         "min": 8,
         "max": 12,
+        "moneda": "EUR"
+      },
+      "confianza_lectura": "alta"
+    },
+    {
+      "tipo": "sidra",
+      "nombre": "Sidra de ejemplo",
+      "productor": "Llagar Ficticio",
+      "denominacion": "DOP Sidra de Asturias",
+      "pais": "España",
+      "categoria": "natural",
+      "variedad": "Raxao",
+      "volumen_cl": 70,
+      "abv": 6,
+      "existencias": [
+        {
+          "ubicacion": "Despensa",
+          "unidades": 6
+        }
+      ],
+      "precio": {
+        "min": 3,
+        "max": 6,
         "moneda": "EUR"
       },
       "confianza_lectura": "alta"
