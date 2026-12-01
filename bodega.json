@@ -1,0 +1,1032 @@
+{
+  "version": 1,
+  "generado": "2026-11-29",
+  "esquema": {
+    "tipos": [
+      "vino",
+      "cava",
+      "cerveza",
+      "destilado"
+    ],
+    "nota": "atributos{} guarda campos propios de cada tipo (uvas, IBU, edad del destilado, método...)"
+  },
+  "productos": [
+    {
+      "id": "b001",
+      "tipo": "vino",
+      "nombre": "Sierra Cantabria",
+      "productor": "Sierra Cantabria S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (San Vicente de la Sonsierra)",
+      "anada": 2008,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 15,
+        "max": 25,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114156.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–18 °C",
+      "enlace_oficial": "https://www.sierracantabria.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b002",
+      "tipo": "vino",
+      "nombre": "Condes de Albarei Enxebre",
+      "productor": "Bodegas Salnesur S.A.",
+      "denominacion": "DO Rías Baixas",
+      "pais": "España",
+      "region": "Galicia (Cambados)",
+      "anada": 1998,
+      "crianza": null,
+      "color": "blanco",
+      "abv": 12,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 8,
+        "max": 20,
+        "moneda": "EUR",
+        "nivel": "€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114203.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "Albariño. Con 28 años, probable que esté pasado; valor sobre todo de curiosidad",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "10–12 °C",
+      "enlace_oficial": "https://www.condesdealbarei.com",
+      "variedad": "Albariño",
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b003",
+      "tipo": "vino",
+      "nombre": "Fleur du Cap Cabernet Sauvignon",
+      "productor": "The Bergkelder",
+      "denominacion": "WO Coastal Region",
+      "pais": "Sudáfrica",
+      "region": "Stellenbosch",
+      "anada": 1998,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 13.0,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 10,
+        "max": 20,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114211.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "14–16 °C",
+      "enlace_oficial": "https://www.fleurducap.co.za",
+      "variedad": "Cabernet Sauvignon",
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b004",
+      "tipo": "vino",
+      "nombre": "Cadoclero",
+      "productor": "Bodegas Farina S.L.",
+      "denominacion": "DO Toro",
+      "pais": "España",
+      "region": "Castilla y León (Toro, Zamora)",
+      "anada": 1990,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 13,
+      "volumen_cl": 70,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 10,
+        "max": 25,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114218.HEIC"
+      ],
+      "confianza_lectura": "baja",
+      "notas": "Nombre de marca de lectura dudosa; botella de 70 cl",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.bodegasfarina.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b005",
+      "tipo": "vino",
+      "nombre": "Viña Albali",
+      "productor": "Viña Albali (Valdepeñas)",
+      "denominacion": "DO Valdepeñas",
+      "pais": "España",
+      "region": "Castilla-La Mancha",
+      "anada": 1993,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 8,
+        "max": 15,
+        "moneda": "EUR",
+        "nivel": "€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114225.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": null,
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b006",
+      "tipo": "vino",
+      "nombre": "Mayorazgo de Ardai",
+      "productor": "Bodegas y Viñedos Castroventosa",
+      "denominacion": "DO Bierzo",
+      "pais": "España",
+      "region": "Castilla y León (Valtuille de Abajo, León)",
+      "anada": 1999,
+      "crianza": null,
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 20,
+        "max": 40,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114233.HEIC"
+      ],
+      "confianza_lectura": "media",
+      "notas": "Botella nº 3455 de 6.380 (23 barricas seleccionadas)",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "14–16 °C",
+      "enlace_oficial": "https://www.castroventosa.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b007",
+      "tipo": "vino",
+      "nombre": "Viña Monty",
+      "productor": "Bodegas Montecillo S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Fuenmayor)",
+      "anada": 1987,
+      "crianza": "Gran Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 2
+        }
+      ],
+      "unidades_total": 2,
+      "precio": {
+        "min": 25,
+        "max": 45,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114242.HEIC",
+        "IMG_20261129_114410.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.montecillo.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b008",
+      "tipo": "vino",
+      "nombre": "Vizconde de … (nombre dudoso)",
+      "productor": "Bodegas Rioja Santiago S.A.",
+      "denominacion": "DO Rioja",
+      "pais": "España",
+      "region": "Rioja",
+      "anada": 1982,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 20,
+        "max": 40,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114256.HEIC"
+      ],
+      "confianza_lectura": "baja",
+      "notas": "Nombre de marca en caligrafía ilegible; revisar con la botella",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": null,
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b009",
+      "tipo": "vino",
+      "nombre": "Prada a Tope",
+      "productor": "Prada a Tope (Cacabelos)",
+      "denominacion": "DO Bierzo",
+      "pais": "España",
+      "region": "Castilla y León (Cacabelos, León)",
+      "anada": 1994,
+      "crianza": "Crianza",
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 10,
+        "max": 20,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114304.HEIC"
+      ],
+      "confianza_lectura": "media",
+      "notas": "Mencía; partida de 25.000 botellas",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.pradaatope.es",
+      "variedad": "Mencía",
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b010",
+      "tipo": "vino",
+      "nombre": "Monte Real",
+      "productor": "Bodegas Riojanas S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Cenicero)",
+      "anada": 1996,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 13,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 10,
+        "max": 18,
+        "moneda": "EUR",
+        "nivel": "€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114313.HEIC"
+      ],
+      "confianza_lectura": "media",
+      "notas": "Categoría de crianza no visible en la foto",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.riojanas.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b011",
+      "tipo": "vino",
+      "nombre": "Monte Real",
+      "productor": "Bodegas Riojanas S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Cenicero)",
+      "anada": 1994,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 13,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 3
+        }
+      ],
+      "unidades_total": 3,
+      "precio": {
+        "min": 15,
+        "max": 25,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114320.HEIC",
+        "IMG_20261129_114330.HEIC",
+        "IMG_20261129_114424.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.riojanas.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b012",
+      "tipo": "vino",
+      "nombre": "Valbuena 5º",
+      "productor": "Bodegas y Viñedos Vega Sicilia S.A.",
+      "denominacion": "DO Ribera del Duero",
+      "pais": "España",
+      "region": "Castilla y León (Valbuena de Duero)",
+      "anada": 1984,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 13,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 150,
+        "max": 300,
+        "moneda": "EUR",
+        "nivel": "€€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114338.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "Estimación muy sensible al estado de la botella y al nivel de vino",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.vega-sicilia.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b013",
+      "tipo": "vino",
+      "nombre": "Vega Sicilia Único",
+      "productor": "Bodegas Vega Sicilia S.A.",
+      "denominacion": "DO Ribera del Duero",
+      "pais": "España",
+      "region": "Castilla y León (Valbuena de Duero)",
+      "anada": 1986,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 13.5,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 350,
+        "max": 600,
+        "moneda": "EUR",
+        "nivel": "€€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114345.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "Botella nº 059381; estimación muy sensible al estado de conservación",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.vega-sicilia.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b014",
+      "tipo": "vino",
+      "nombre": "Château Vieux Pradat",
+      "productor": "Thierry Pineaud",
+      "denominacion": "AOC Fronsac",
+      "pais": "Francia",
+      "region": "Burdeos (Fronsac)",
+      "anada": 1993,
+      "crianza": null,
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 10,
+        "max": 20,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114353.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": null,
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b015",
+      "tipo": "vino",
+      "nombre": "Señorío de Nava",
+      "productor": "Bodegas Señorío de Nava S.A.",
+      "denominacion": "DO Ribera del Duero",
+      "pais": "España",
+      "region": "Castilla y León (Nava de Roa, Burgos)",
+      "anada": 1989,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 15,
+        "max": 30,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114401.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "Foto algo desenfocada",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.senoriodenava.es",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b016",
+      "tipo": "vino",
+      "nombre": "Azpilicueta",
+      "productor": "Bodegas AGE S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Fuenmayor)",
+      "anada": 1982,
+      "crianza": "Gran Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 40,
+        "max": 80,
+        "moneda": "EUR",
+        "nivel": "€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114434.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": null,
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b017",
+      "tipo": "vino",
+      "nombre": "Ontañón",
+      "productor": "Bodegas Ontañón S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Logroño)",
+      "anada": 1994,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 15,
+        "max": 25,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114442.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.ontanon.es",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b018",
+      "tipo": "vino",
+      "nombre": "Ontañón",
+      "productor": "Bodegas Ontañón S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Logroño)",
+      "anada": 1994,
+      "crianza": "Gran Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 25,
+        "max": 45,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114459.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.ontanon.es",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b019",
+      "tipo": "vino",
+      "nombre": "Solar de Becquer",
+      "productor": "Bodegas Escudero S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Grávalos)",
+      "anada": 1998,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 13,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 12,
+        "max": 20,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114512.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–18 °C",
+      "enlace_oficial": "https://www.bodegasescudero.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b020",
+      "tipo": "vino",
+      "nombre": "Viña Ardanza",
+      "productor": "La Rioja Alta S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Labastida)",
+      "anada": 1995,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 2
+        }
+      ],
+      "unidades_total": 2,
+      "precio": {
+        "min": 35,
+        "max": 55,
+        "moneda": "EUR",
+        "nivel": "€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114526.HEIC",
+        "IMG_20261129_114534.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "La etiqueta indica Labastida",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.riojalta.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b021",
+      "tipo": "vino",
+      "nombre": "Viña Ardanza",
+      "productor": "La Rioja Alta S.A.",
+      "denominacion": "DO Rioja",
+      "pais": "España",
+      "region": "Rioja (Haro)",
+      "anada": 1982,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": 12.5,
+      "volumen_cl": 75,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 70,
+        "max": 120,
+        "moneda": "EUR",
+        "nivel": "€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114543.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.riojalta.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b022",
+      "tipo": "vino",
+      "nombre": "Viña Ardanza",
+      "productor": "La Rioja Alta S.A.",
+      "denominacion": "DOCa Rioja",
+      "pais": "España",
+      "region": "Rioja (Haro)",
+      "anada": 1989,
+      "crianza": "Reserva",
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 2
+        }
+      ],
+      "unidades_total": 2,
+      "precio": {
+        "min": 45,
+        "max": 80,
+        "moneda": "EUR",
+        "nivel": "€€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114553.HEIC",
+        "IMG_20261129_114606.HEIC"
+      ],
+      "confianza_lectura": "alta",
+      "notas": "",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "16–17 °C",
+      "enlace_oficial": "https://www.riojalta.com",
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    },
+    {
+      "id": "b023",
+      "tipo": "vino",
+      "nombre": "Finca La Sierra",
+      "productor": "Daniel Fernández García",
+      "denominacion": "DO Valle de la Orotava",
+      "pais": "España",
+      "region": "Canarias (La Orotava, Tenerife)",
+      "anada": null,
+      "crianza": null,
+      "color": "tinto",
+      "abv": null,
+      "volumen_cl": null,
+      "existencias": [
+        {
+          "ubicacion": "Botellero",
+          "unidades": 1
+        }
+      ],
+      "unidades_total": 1,
+      "precio": {
+        "min": 15,
+        "max": 40,
+        "moneda": "EUR",
+        "nivel": "€€",
+        "unidad": "por botella",
+        "confianza": "baja",
+        "fuente": "estimación orientativa de Claude (nov-2026), sin verificar",
+        "fecha": "2026-11-29"
+      },
+      "fotos": [
+        "IMG_20261129_114616.HEIC"
+      ],
+      "confianza_lectura": "media",
+      "notas": "Añada no visible en la foto",
+      "atributos": {},
+      "maridaje": null,
+      "cata": null,
+      "temp_servicio": "14–16 °C",
+      "enlace_oficial": null,
+      "variedad": null,
+      "categoria": null,
+      "codigo_barras": null
+    }
+  ]
+}
