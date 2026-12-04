@@ -244,7 +244,14 @@
      "type": "object"
     },
     "maridaje": {},
-    "cata": {}
+    "cata": {},
+    "consumir_antes": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "Año límite de consumo. null salvo que lo indique la etiqueta o el productor; la app estima una ventana si falta"
+    }
    }
   }
  }
