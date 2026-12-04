@@ -7,6 +7,11 @@
       "descripcion": "Listado oficial del Ministerio de Agricultura, Pesca y Alimentación, actualizado a 2 de julio de 2026"
     },
     {
+      "nombre": "Esquema JSON de importación (esquema.json)",
+      "archivo": "esquema.json",
+      "descripcion": "Estructura que deben cumplir los ficheros que importa la app y que genera el skill de escaneo de etiquetas"
+    },
+	 {
       "nombre": "El Arte y la Ciencia del Maridaje. José Manuel Fernández Carreira, 2026",
       "archivo": "Arte_y_Ciencia_del_Maridaje.pdf",
       "descripcion": "El maridaje es el arte y ciencia de buscar la combinación ideal entre un vino y un plato, evaluando sus aromas, sabores y texturas para lograr equilibrio mediante la afinidad o el contraste"
@@ -14,9 +19,8 @@
     {
       "nombre": "Mentiras que te han contado sobre elvino",
       "archivo": "Mentiras_que_te_han_contado_sobre_el_vino.mp4",
-      "descripcion": "poco mas de un minuto, los mitos, el postureo y las mentiras que se cuentan por ahi sobre el vino"
+      "descripcion": "En poco mas de un minuto, los mitos, el postureo y las mentiras que se cuentan sobre el vino"
     }
 
-    
   ]
 }
