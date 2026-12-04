@@ -25,7 +25,11 @@
       "nombre": "Mentiras que te han contado sobre elvino",
       "archivo": "Mentiras_que_te_han_contado_sobre_el_vino.mp4",
       "descripcion": "En poco mas de un minuto, los mitos, el postureo y las mentiras que se cuentan sobre el vino"
-    }
-
+    },
+	{
+      "nombre": "20 creencias erroneas sobre el vino",
+      "archivo": "20_mitos_sobre_el_vino.pdf",
+      "descripcion": "20 creencias populares sobre el vino, explicando que muchos conceptos asumidos como ciertos sobre calidad, consumo, conservación y maridaje son en realidad mitos sin base objetivao"
+    }  
   ]
 }
