@@ -1,4 +1,19 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Mi Sommelier</title>
+<meta name="description" content="Gestiona tu bodega doméstica y encuentra el maridaje ideal: del plato a la botella y de la botella al plato. Datos 100 % en tu dispositivo.">
+<meta name="theme-color" content="#7b1e3a" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#1b1517" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Mi Sommelier"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="canonical" href="https://USUARIO.github.io/REPO/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Mi Sommelier"><meta property="og:locale" content="es_ES">
+<meta property="og:title" content="Mi Sommelier · Gestor de bodega doméstica y maridajes">
+<meta property="og:description" content="Inventario de vinos, cavas, sidras, cervezas y destilados, con maridajes del plato a la botella y de la botella al plato.">
+<meta property="og:url" content="https://USUARIO.github.io/REPO/">
+<meta property="og:image" content="https://USUARIO.github.io/REPO/og-image.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mi Sommelier: copa de vino, copa de cava, manzana, cerveza y botella de destilado ilustradas a la acuarela">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Mi Sommelier · Gestor de bodega doméstica y maridajes">
+<meta name="twitter:description" content="Inventario de vinos, cavas, sidras, cervezas y destilados, con maridajes del plato a la botella y de la botella al plato."><meta name="twitter:image" content="https://USUARIO.github.io/REPO/og-image.jpg">
 <style>
 :root{--bg:#faf7f2;--fg:#2a2224;--mut:#7a6d70;--card:#fff;--bd:#e6ddd3;--ac:#7b1e3a;--ac2:#f3e3e8;--warn:#b26a00;--wbg:#fbefd9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1517;--fg:#f0e8e4;--mut:#a89a9d;--card:#262023;--bd:#3a3034;--ac:#e07a96;--ac2:#3a2530;--warn:#f0b450;--wbg:#3a2f18;color-scheme:dark}}
@@ -90,6 +105,7 @@ const DOMAP={},DO_OPTS=Object.entries(DOS_RAW).flatMap(([r,s])=>s.split('|').map
 const CATS_DEF={vino:['tinto','blanco','rosado'],cava:['blanco','rosado'],sidra:['natural','filtrada','brut','de hielo','de fuego'],cerveza:['Lager','Pilsner','Ale','IPA','Stout','Porter','Trigo','Sin alcohol'],destilado:['Whisky','Brandy / Coñac','Ron','Ginebra','Vodka','Tequila','Orujo','Aguardiente de sidra','Licor']};
 let CATS=JSON.parse(JSON.stringify(CATS_DEF));
 const VARS={vino:['Tempranillo','Garnacha','Mencía','Graciano','Mazuelo','Monastrell','Cabernet Sauvignon','Merlot','Syrah','Pinot Noir','Albariño','Verdejo','Godello','Treixadura','Macabeo','Palomino','Pedro Ximénez','Chardonnay','Sauvignon Blanc','Riesling'],cava:['Macabeo','Xarel·lo','Parellada','Chardonnay','Pinot Noir'],sidra:['Raxao','Xuanina','Durona de Tresali','Collaos','Perico','Prieta','Verdialona','Limón montés'],cerveza:['Cebada','Trigo','Centeno'],destilado:['Uva','Manzana','Caña de azúcar','Cebada','Agave','Cereales','Enebro']};
+let dip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e});
 let stream=null;
 function stopScan(){stream?.getTracks().forEach(x=>x.stop());stream=null}
 async function scan(){if(!('BarcodeDetector' in window))return toast('Tu navegador no lee códigos con la cámara: escribe el código o usa otra app de escaneo');
@@ -241,7 +257,7 @@ async function doImport(text,mode){let d;try{d=JSON.parse(text)}catch(e){return 
  return `Importado: ${n} nuevos, ${m} actualizados, ${s} omitidos.`}
 /* ---------- Ajustes ---------- */
 async function vCfg(){const M=db?(await all('movimientos')).sort((a,b)=>b.ts-a.ts).slice(0,15):[],pers=navigator.storage?.persisted?await navigator.storage.persisted():false;
- $('#v').innerHTML=`<section><h2>Ubicaciones</h2>${ubicaciones().map(u=>`<div class="row"><span>${esc(u)} <span class="mut small">${P.reduce((a,p)=>a+p.existencias.filter(e=>e.ubicacion===u).reduce((x,e)=>x+e.unidades,0),0)} uds</span></span><button data-act="ren" data-u="${esc(u)}">Renombrar</button></div>`).join('')}<p class="mut small">Para crear una ubicación nueva, úsala en las existencias de una ficha.</p></section><section><h2>Categorías</h2>${TIPOS.map(k=>`<h3 style="margin-top:8px">${k}</h3><div class="chips">${CATS[k].map(c=>`<button class="chip" style="border:0;cursor:pointer" data-act="catdel" data-t="${k}" data-c="${esc(c)}" title="Quitar">${esc(c)} ✕</button>`).join('')}</div><div class="bar" style="margin-top:6px"><input id="cn-${k}" placeholder="Nueva categoría"><button data-act="catadd" data-t="${k}">Añadir</button></div>`).join('')}</section><section><h2>Almacenamiento</h2><p class="small">Los datos viven solo en este navegador (IndexedDB). Almacenamiento persistente: <b>${pers?'activo':'no concedido'}</b>.</p><button data-act="persist">Solicitar almacenamiento persistente</button></section><section><h2>Últimos movimientos</h2>${M.map(m=>`<div class="row small"><span>${new Date(m.ts).toLocaleString('es-ES')} · ${esc(m.nombre)} (${esc(m.ubicacion)})</span><b>${m.delta>0?'+':''}${m.delta}</b></div>`).join('')||'<p class="mut small">Sin movimientos.</p>'}</section>`}
+ $('#v').innerHTML=`<section><h2>Ubicaciones</h2>${ubicaciones().map(u=>`<div class="row"><span>${esc(u)} <span class="mut small">${P.reduce((a,p)=>a+p.existencias.filter(e=>e.ubicacion===u).reduce((x,e)=>x+e.unidades,0),0)} uds</span></span><button data-act="ren" data-u="${esc(u)}">Renombrar</button></div>`).join('')}<p class="mut small">Para crear una ubicación nueva, úsala en las existencias de una ficha.</p></section><section><h2>Categorías</h2>${TIPOS.map(k=>`<h3 style="margin-top:8px">${k}</h3><div class="chips">${CATS[k].map(c=>`<button class="chip" style="border:0;cursor:pointer" data-act="catdel" data-t="${k}" data-c="${esc(c)}" title="Quitar">${esc(c)} ✕</button>`).join('')}</div><div class="bar" style="margin-top:6px"><input id="cn-${k}" placeholder="Nueva categoría"><button data-act="catadd" data-t="${k}">Añadir</button></div>`).join('')}</section><section><h2>Instalar como app</h2>${matchMedia('(display-mode: standalone)').matches?'<p class="small">Ya estás usando la app instalada.</p>':`<p class="small">Instálala para abrirla desde la pantalla de inicio, a pantalla completa y con funcionamiento sin conexión.</p>${dip?'<button class="pri" data-act="instalar">⬇ Instalar Mi Sommelier</button>':'<p class="mut small">Si no aparece el botón, usa el menú del navegador: «Instalar app» (Chrome, Edge) o Compartir &gt; «Añadir a pantalla de inicio» (iPhone, iPad).</p>'}`}</section><section><h2>Almacenamiento</h2><p class="small">Los datos viven solo en este navegador (IndexedDB). Almacenamiento persistente: <b>${pers?'activo':'no concedido'}</b>.</p><button data-act="persist">Solicitar almacenamiento persistente</button></section><section><h2>Últimos movimientos</h2>${M.map(m=>`<div class="row small"><span>${new Date(m.ts).toLocaleString('es-ES')} · ${esc(m.nombre)} (${esc(m.ubicacion)})</span><b>${m.delta>0?'+':''}${m.delta}</b></div>`).join('')||'<p class="mut small">Sin movimientos.</p>'}</section>`}
 function renombrar(u){$('#dlg').innerHTML=`<h2>Renombrar ubicación</h2><input id="nu" value="${esc(u)}"><div class="bar" style="margin-top:8px"><button class="pri" data-act="doren" data-u="${esc(u)}">Guardar</button><button data-act="close">Cancelar</button></div>`;$('#dlg').showModal()}
 /* ---------- Eventos ---------- */
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,d=b.dataset;
@@ -250,6 +266,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]
  else if(a==='about')about()
  else if(a==='abt')about(d.t)
  else if(a==='docs')lecturas()
+ else if(a==='instalar'){if(dip){dip.prompt();try{await dip.userChoice}catch(e){}dip=null;vCfg()}}
  else if(a==='comer')comer(d.id)
  else if(a==='askdish')copiar(preguntaPlato(P.find(x=>x.id===d.id)))
  else if(a==='bcscan')scan()
@@ -278,5 +295,6 @@ document.addEventListener('change',e=>{const i=e.target.id;if(i==='ft'){S.tipo=e
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pl'){S.plato=e.target.value;resultados()}if(e.key==='Enter'&&e.target.id==='bc')codigo(e.target.value);});
 (async()=>{try{db=await openDb()}catch(e){db=null}
  if(db){const cc=await meta('cats');if(cc)CATS={...CATS_DEF,...cc};const raw=await all('productos');P=[];for(const r of raw){const q=norm(r);if(JSON.stringify(q)!==JSON.stringify(r))await save(q);else P.push(q)}if(!P.length&&!(await meta('seeded'))){for(const r of SEED)await save(norm(r));await setMeta('seeded',1)}}else for(const r of SEED)P.push(norm(r));
- $('#dlg').addEventListener('close',stopScan);try{const x=localStorage.getItem('bodega-theme');if(x)document.documentElement.dataset.theme=x}catch(e){}paintTheme();render()})();
+ $('#dlg').addEventListener('close',stopScan);try{const x=localStorage.getItem('bodega-theme');if(x)document.documentElement.dataset.theme=x}catch(e){}paintTheme();render();
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const tenia=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(tenia)toast('Nueva versión instalada: recarga la página para usarla')})}})();
 </script></body></html>
