@@ -12,9 +12,14 @@
       "descripcion": "Estructura que deben cumplir los ficheros que importa la app y que genera el skill de escaneo de etiquetas"
     },
 	 {
-      "nombre": "El Arte y la Ciencia del Maridaje. José Manuel Fernández Carreira, 2026",
+      "nombre": "El Arte y la Ciencia del Maridaje.",
       "archivo": "Arte_y_Ciencia_del_Maridaje.pdf",
       "descripcion": "El maridaje es el arte y ciencia de buscar la combinación ideal entre un vino y un plato, evaluando sus aromas, sabores y texturas para lograr equilibrio mediante la afinidad o el contraste"
+    },
+	 {
+      "nombre": "El Arte y la Ciencia del Maridaje.",
+      "archivo": "Arte_y_Ciencia_del_Maridaje.mp4",
+      "descripcion": "Vídeo. Guía visual y práctica sobre maridaje que enlaza principios sensoriales, técnicas de cocción y maridaje inverso para elegir con criterio entre vinos, cavas, sidras y cervezas. Combina rigor técnico y accesibilidad para todos los públicos, recordando que la teoría es el mapa y el paladar de cada persona es el territorio"
     },
     {
       "nombre": "Mentiras que te han contado sobre elvino",
